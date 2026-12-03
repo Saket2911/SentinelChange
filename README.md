@@ -1,22 +1,19 @@
-# ImpactIQ
+# SentinelChange
 
 **Understand every change before it happens.**
 
-> 🎬 **Demo video:** the link is in [`Video/demo-video-link.md`](Video/demo-video-link.md).
->
 > 📁 **The project:** all the code (backend, frontend, data and docs) is in the [`Project/`](Project) folder.
 
-ImpactIQ is an AI assistant for banks that answers one question before a change is built: *what will this change break, how risky is it, and is it safe to release?*
+I built SentinelChange to answer one question before a change is written: *what will this break, how risky is it, and is it safe to release?*
 
 You give it a user story (for example "Add OTP login for mobile banking"), a sprint backlog, or a story plus a link to a GitHub repository. It tells you which systems and code the change touches, scores the risk, checks banking regulations (GDPR, PCI DSS, SOX), plans the tests and gives a clear **Go / Go with conditions / No go** call, with the reason behind every number.
 
-![ImpactIQ portfolio view: five KPIs and one row per change](Project/docs/screenshots/02-portfolio-kpis-and-changes.png)
+![SentinelChange portfolio view: five KPIs and one row per change](Project/docs/screenshots/02-portfolio-kpis-and-changes.png)
 
 ## What is in this repository
 
 | Folder | Contents |
 |---|---|
-| [`Video/`](Video) | The link to the demo video |
 | [`Project/`](Project) | The full application: backend, frontend, demo data, the demo bank codebase and these screenshots |
 
 ---
@@ -44,7 +41,7 @@ In a bank, a small-looking change can reach a lot of systems. Raising a payment 
 
 Today, working that out is manual. Developers, testers, business analysts and release managers spend days reading code and diagrams, asking around and filling in risk forms, and they repeat it for every story in every sprint. Clashes between two stories that change the same system are often found only at release time.
 
-ImpactIQ does that analysis in minutes and shows its working, so a release manager and an engineer can look at the same change and agree on the decision.
+SentinelChange does that analysis in minutes and shows its working, so a release manager and an engineer can look at the same change and agree on the decision.
 
 ---
 
@@ -102,7 +99,7 @@ Switch to **New major feature** to analyse a single epic in the same layout.
 
 ### 1. From a user story to the exact code
 
-Paste a public GitHub repository URL (a whole repo or one folder) and a user story. ImpactIQ downloads the code, indexes it, and walks through an **AI flow**: user story → services → files → classes, APIs and database tables → developer tests. Each step shows whether the AI or a rule produced it.
+Paste a public GitHub repository URL (a whole repo or one folder) and a user story. SentinelChange downloads the code, indexes it, and walks through an **AI flow**: user story → services → files → classes, APIs and database tables → developer tests. Each step shows whether the AI or a rule produced it.
 
 On the left, the **codebase explorer** shows the repository tree with the files to change marked. On the right, the **architecture impact** panel shows, for each service, the classes, API routes and database tables affected.
 
@@ -224,8 +221,8 @@ The release decision then applies clear rules, such as "No go if any risk area i
 You need [Docker](https://www.docker.com/products/docker-desktop/) and Git.
 
 ```bash
-git clone https://github.com/NayantaraNair/AI-Change-Impact-Analysis-Agent.git
-cd AI-Change-Impact-Analysis-Agent/Project
+git clone https://github.com/Saket2911/SentinelChange.git
+cd SentinelChange/Project
 docker compose up --build
 ```
 
@@ -280,7 +277,7 @@ The backend has 480+ tests and none of them call a real AI model. GitHub Actions
 
 The backend is a FastAPI service with interactive Swagger documentation at **`/docs`** on the backend (port 8000). Every request and response shape is defined once in [`backend/app/contracts.py`](Project/backend/app/contracts.py).
 
-![Swagger UI for the ImpactIQ API](Project/docs/screenshots/11-api-docs-swagger.png)
+![Swagger UI for the SentinelChange API](Project/docs/screenshots/11-api-docs-swagger.png)
 
 | Method | Path | What it does |
 |---|---|---|
@@ -304,7 +301,6 @@ The backend is a FastAPI service with interactive Swagger documentation at **`/d
 ## Project structure
 
 ```
-Video/                demo-video-link.md
 Project/
   backend/app/
     agents/        AI steps: read the story, compliance, tests, release text (each with a rule fallback)

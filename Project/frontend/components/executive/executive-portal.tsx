@@ -153,7 +153,7 @@ export function ExecutivePortal() {
         ) : (
           <form onSubmit={(event) => submitFeature(event)} className="space-y-3 p-5" aria-label="New major feature">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-dense text-muted">Describe the feature in business terms. ImpactIQ maps it to the systems it will touch.</p>
+              <p className="text-dense text-muted">Describe the feature in business terms. SentinelChange maps it to the systems it will touch.</p>
               {featureExamples.length > 0 && <div className="flex flex-wrap gap-2">
                 {featureExamples.map((story) => (
                   <Button key={story.id} type="button" variant="outline" size="sm" disabled={Boolean(busy)}

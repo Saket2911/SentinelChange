@@ -90,7 +90,7 @@ function validKpis(value: unknown): value is SprintKpis {
 
 /** New analyses advance history; reloading the same saved KPIs preserves the baseline. */
 export function rememberRun(analysis: SprintAnalysis, newRun: boolean, storage: StorageAccess): SprintKpis | null {
-  const key = `change-impact:sprint:${analysis.sprint_id}:kpis:v1`;
+  const key = `sentinelchange:sprint:${analysis.sprint_id}:kpis:v1`;
   let stored: KpiHistory | null = null;
   try {
     const value: unknown = JSON.parse(storage.getItem(key) ?? "null");

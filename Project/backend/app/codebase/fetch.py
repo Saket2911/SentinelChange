@@ -25,7 +25,7 @@ TIMEOUT_S = 60
 # This project's own repository is read from the local checkout when present,
 # so the bundled demo (Project/examples/demo-bank) works offline and before it is pushed.
 # The project lives in Project/, so the checkout root is one level above it.
-LOCAL_MIRRORS = {"nayantaranair/ai-change-impact-analysis-agent": config.REPO_ROOT.parent}
+LOCAL_MIRRORS = {"saket2911/sentinelchange": config.REPO_ROOT.parent}
 
 _URL = re.compile(
     r"^https?://(?:www\.)?github\.com/(?P<owner>[\w.-]+)/(?P<repo>[\w.-]+?)(?:\.git)?"

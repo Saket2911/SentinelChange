@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 export type Workspace = "executive" | "engineering";
 
-export const APP_NAME = "ImpactIQ";
+export const APP_NAME = "SentinelChange";
 export const TAGLINE = "Understand Every Change Before It Happens";
 
 export const workspaces: Record<Workspace, { label: string; view: string; home: string }> = {
@@ -12,8 +12,8 @@ export const workspaces: Record<Workspace, { label: string; view: string; home: 
   engineering: { label: "Engineering workspace", view: "Technical analysis", home: "/engineering" },
 };
 
-const WORKSPACE_KEY = "impactiq-workspace";
-const NAME_KEY = "impactiq-name";
+const WORKSPACE_KEY = "sentinelchange-workspace";
+const NAME_KEY = "sentinelchange-name";
 const listeners = new Set<() => void>();
 
 function read(key: string): string | null {
